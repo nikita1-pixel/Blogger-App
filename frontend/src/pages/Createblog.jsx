@@ -32,7 +32,7 @@ export const Createblog = () => {
                    <label htmlFor="" className='ml-1 text-gray-500'>Image</label>
                    <input type="file" className='h-10  border-gray-300 rounded my-2 p-2'/>
                    <label htmlFor="" className='ml-1 text-gray-500'>Post</label>
-                   <ReactQuill theme="snow" value={value} onChange={setValue} />
+                   <ReactQuill className='bg-white rounded mb-2 mt-2 editingaera' theme="snow" value={value} onChange={setValue} />
 
                 
                    <button className="bg-slate-500  text-white w-[130px] h-8  mt-2 rounded-lg">Create Blog</button>

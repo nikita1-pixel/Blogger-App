@@ -15,7 +15,9 @@ const Layout = () => {
         {/* <header></header> */}
         <div className="border-b">
             <div className="container px-5 py-5 flex justify-between" >
+                <Link to='/'>
                 <span className='font-extrabold text-2xl'>MINDSCAPES</span>
+                </Link>
                 <div className="flex">
                     <ul className='flex'>
                         {
@@ -33,7 +35,9 @@ const Layout = () => {
                         }
 
                     </ul>
-                    <button className='bg-slate-500 text-white px-2 py-1 rounded ' >+ New Post</button>
+                    <button className='bg-slate-500 text-white px-2 py-1 rounded ' >
+                        <Link to='/create'>+ New Post</Link>
+                    </button>
                 </div>
             </div>
         </div>
