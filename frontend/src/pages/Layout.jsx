@@ -14,7 +14,7 @@ const Layout = () => {
     <div>
         {/* <header></header> */}
         <div className="border-b">
-            <div className="container px-5 py-5 flex justify-between" >
+            <div className=" px-5 py-5 flex justify-between" >
                 <Link to='/'>
                 <span className='font-extrabold text-2xl'>MINDSCAPES</span>
                 </Link>

@@ -1,7 +1,24 @@
 import React from 'react'
 import { Blogcard } from '../components/Blogcard'
+import { useEffect } from 'react'
+import { getBlogs } from '../api/Api'
+import { useState } from 'react'
 
 export const Home = () => {
+
+
+    const [blogs, setBlogs] = useState(null);
+
+
+    useEffect(() => {
+        async function fetchdata() {
+            const allBlogs = await getBlogs()
+             setBlogs(allBlogs.data)
+        }
+        fetchdata();
+    },[]);
+
+
     const data=[
         {
         title:'BLOG TITLE',
@@ -76,11 +93,10 @@ export const Home = () => {
 ]
   return (
     <div>
+        <p>{JSON.stringify(blogs)}</p>
         <div className='grid sm-grid-col-2 md:grid-cols-3 gap-5'>
            {data.map(x =>{
-            return(
-              <Blogcard blogdata={x}/>
-            )
+            return<Blogcard blogdata={x}/>
            })}
             
         </div>
