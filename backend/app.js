@@ -23,15 +23,13 @@ app.get('/', (req, res) => {
   res.json({"message":'Hello World 123!'})
 });
 
-app.get('/blog/:cat',async (req, res) => {
-    const result = await client.query(
-      req.params.cat != 'all' ? `SELECT * from blogs where category = '${req.params.cat}'` : 'SELECT * from blogs'
-    );
+app.get('/blog',async (req, res) => {
+    const result = await client.query('SELECT * from blogs');
     res.json({"data":result.rows})
 });
 
 app.get('/blogbyid/:id',async (req, res) => {
-  const result = await client.query(`SELECT * from blogs where id = ${req.params.id}`);
+  const result = await client.query(`SELECT * from blogs where id = ${req.params.id}`);//passing in the dynamic value
   res.json({"data":result.rows})
 });
 

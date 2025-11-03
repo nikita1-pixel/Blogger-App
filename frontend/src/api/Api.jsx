@@ -1,7 +1,7 @@
 //axois is use to call api from frontend
 import axios from 'axios'
 
-const apiURL = 'http://localhost:3000'
+const apiURL = 'http://localhost:3000';
 
 export const getBlogs = () =>{
     //return blogs
@@ -13,6 +13,8 @@ export const getBlogs = () =>{
          return error
     });
 }
+
+
  export const createBlog = (data) =>{
     //return blog created
     return axios.post(apiURL + '/blog', data)
@@ -24,15 +26,15 @@ export const getBlogs = () =>{
   });
 }
 
-export const getBlogbyid = () =>{
+export const getBlogbyid = (id) =>{
     //return blog by id
-    // return axios.get(apiURL + '/blog/' + id)
-    // .then( result => {
-    //     return result.data
-    // } )
-    // .catch(error => {
-    //     return error
-    // });
+    return axios.get(apiURL + '/blog/' + id)
+    .then( result => {
+        return result.data
+    } )
+    .catch(error => {
+        return error
+    });
 }
 
 
